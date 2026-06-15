@@ -1,0 +1,136 @@
+plant:
+  name: "Plant Alpha"
+  timezone: "UTC"
+  operating_hours:
+    start: "06:00"
+    end: "22:00"
+  tariff:
+    peak_rate_kwh: 0.18
+    offpeak_rate_kwh: 0.09
+    peak_hours: [9, 10, 11, 12, 17, 18, 19]
+    demand_charge_kw: 12.00
+
+  hvac:
+    zones: 4
+    setpoint_C: 22.0
+    deadband_C: 1.5
+    rated_power_kw: 45.0
+    cop: 3.2
+    thermal_mass_kJ_K: 8500
+    ua_kW_K: 2.1
+
+  motors:
+    - id: "M1"
+      type: "induction"
+      rated_kw: 22.0
+      rated_rpm: 1480
+      efficiency_full_load: 0.92
+      load_profile: "constant"
+      optimal_load_fraction: 0.75
+    - id: "M2"
+      type: "vfd_driven"
+      rated_kw: 15.0
+      rated_rpm: 1450
+      efficiency_full_load: 0.91
+      load_profile: "variable"
+      optimal_load_fraction: 0.70
+    - id: "M3"
+      type: "induction"
+      rated_kw: 11.0
+      rated_rpm: 960
+      efficiency_full_load: 0.89
+      load_profile: "variable"
+      optimal_load_fraction: 0.72
+
+  pumps:
+    - id: "P1"
+      rated_flow_m3h: 120
+      rated_head_m: 35
+      rated_kw: 18.5
+      efficiency: 0.78
+      affinity_law: true
+    - id: "P2"
+      rated_flow_m3h: 80
+      rated_head_m: 25
+      rated_kw: 11.0
+      efficiency: 0.75
+      affinity_law: true
+
+  compressors:
+    - id: "C1"
+      type: "screw"
+      rated_kw: 75.0
+      rated_pressure_bar: 8.0
+      stages: 2
+      unload_threshold: 0.4
+      eta_isentropic: 0.78
+    - id: "C2"
+      type: "screw"
+      rated_kw: 45.0
+      rated_pressure_bar: 7.0
+      stages: 1
+      unload_threshold: 0.35
+      eta_isentropic: 0.76
+
+  lighting:
+    zones:
+      - id: "L_production"
+        area_m2: 2400
+        type: "LED"
+        density_W_m2: 8.0
+        dimmable: true
+      - id: "L_warehouse"
+        area_m2: 1800
+        type: "LED"
+        density_W_m2: 6.0
+        dimmable: true
+      - id: "L_office"
+        area_m2: 600
+        type: "LED"
+        density_W_m2: 10.0
+        dimmable: true
+      - id: "L_external"
+        area_m2: 500
+        type: "LED"
+        density_W_m2: 4.0
+        dimmable: false
+
+  plc_loads:
+    - id: "PLC1"
+      rated_kw: 5.0
+      schedulable: true
+      min_on_duration_min: 30
+    - id: "PLC2"
+      rated_kw: 8.0
+      schedulable: true
+      min_on_duration_min: 15
+    - id: "PLC3"
+      rated_kw: 3.5
+      schedulable: false
+      min_on_duration_min: 60
+
+cybersecurity:
+  anomaly_detection:
+    zscore_window: 96
+    zscore_threshold: 3.5
+    autoencoder_percentile: 95
+    twin_deviation_threshold: 2.0
+  plc_integrity:
+    max_setpoint_delta_per_step:
+      hvac_C: 3.0
+      motor_load_fraction: 0.2
+      pump_speed_fraction: 0.25
+      light_dimming: 0.5
+    min_inter_command_interval_sec: 60
+    command_frequency_window_min: 10
+    max_rejections_before_safe_mode: 3
+  risk_weights:
+    zscore: 0.20
+    autoencoder: 0.25
+    twin_deviation: 0.30
+    ics_rules: 0.15
+    plc_rejection: 0.10
+  safe_mode:
+    snapshot_interval_min: 5
+    twin_deviation_critical: 4.0
+    plc_rejection_rate_critical: 0.20

@@ -1,0 +1,19 @@
+# Data files
+data/raw/
+data/processed/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
+venv/
+.venv/
+
+# ML artifacts
+ml_predictor/saved_models/*.pt
+ml_predictor/saved_models/*.pkl
+
+# OS
+.DS_Store
+Thumbs.db
